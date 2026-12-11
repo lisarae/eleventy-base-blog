@@ -6,6 +6,9 @@
 		<title>{{ title or metadata.title }}</title>
 		<meta name="description" content="{{ description or metadata.description }}">
 		<link rel="canonical" href="{{ page.url | htmlBaseUrl(metadata.url) }}">
+		{%- if number %}
+		<link rel="shortlink" href="{{ ('/' + (number | catalogueId) + '/') | htmlBaseUrl(metadata.url) }}">
+		{%- endif %}
 		<link rel="alternate" href="{{ metadata.feeds.atom }}" type="application/atom+xml" title="{{ metadata.title }}">
 
 		{#- Uncomment this if you’d like folks to know that you used Eleventy to build your site!  #}

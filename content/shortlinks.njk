@@ -1,0 +1,29 @@
+---js
+// Short links: /001/ redirects to /001/hello-world/
+// One small redirect page per post. If two posts share a number,
+// the build stops with a duplicate-permalink error, which is the point.
+const pagination = {
+	data: "collections.posts",
+	size: 1,
+	alias: "post",
+};
+const eleventyExcludeFromCollections = true;
+const layout = false;
+const eleventyComputed = {
+	permalink: (data) => `/${String(data.post.data.number).padStart(3, "0")}/`,
+};
+---
+{%- set target = post.url | htmlBaseUrl(metadata.url) -%}
+<!doctype html>
+<html lang="{{ metadata.language }}">
+<head>
+	<meta charset="utf-8">
+	<title>{{ post.data.title }}</title>
+	<link rel="canonical" href="{{ target }}">
+	<meta name="robots" content="noindex">
+	<meta http-equiv="refresh" content="0; url={{ target }}">
+</head>
+<body>
+	<p><a href="{{ target }}">{{ post.data.number | catalogueNumber }}: {{ post.data.title }}</a></p>
+</body>
+</html>

@@ -11,6 +11,9 @@ export default function(eleventyConfig) {
 		return DateTime.fromJSDate(dateObj, { zone: "utc" }).toFormat('yyyy-LL-dd');
 	});
 
+	// Catalogue ID: 1 -> "001" (used in addresses)
+	eleventyConfig.addFilter("catalogueId", (n) => String(n).padStart(3, "0"));
+
 	// Catalogue number: 1 -> "No. 001"
 	eleventyConfig.addFilter("catalogueNumber", (n) => {
 		return `No. ${String(n).padStart(3, "0")}`;
