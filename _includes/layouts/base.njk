@@ -5,7 +5,11 @@
 		<meta name="viewport" content="width=device-width, initial-scale=1.0">
 		<title>{{ title or metadata.title }}</title>
 		<meta name="description" content="{{ description or metadata.description }}">
-		<link rel="alternate" href="/feed/feed.xml" type="application/atom+xml" title="{{ metadata.title }}">
+		<link rel="canonical" href="{{ page.url | htmlBaseUrl(metadata.url) }}">
+		{%- if number %}
+		<link rel="shortlink" href="{{ ('/' + (number | catalogueId) + '/') | htmlBaseUrl(metadata.url) }}">
+		{%- endif %}
+		<link rel="alternate" href="{{ metadata.feeds.atom }}" type="application/atom+xml" title="{{ metadata.title }}">
 
 		{#- Uncomment this if you’d like folks to know that you used Eleventy to build your site!  #}
 		{#- <meta name="generator" content="{{ eleventy.generator }}"> #}
@@ -63,9 +67,19 @@
 		</main>
 
 		<footer>
-			<p>
-				<em>Built with <a href="https://www.11ty.dev/">{{ eleventy.generator }}</a></em>
-			</p>
+			{#- h-card: who this site belongs to. Kept minimal on purpose. #}
+			<div class="h-card site-card">
+				<data class="u-photo" value="{{ metadata.author.photo | htmlBaseUrl(metadata.url) }}"></data>
+				<p>
+					<a class="p-name u-url u-uid" href="{{ metadata.author.url }}">{{ metadata.author.name }}</a>
+					<span class="p-note">{{ metadata.author.note }}</span>
+				</p>
+				<ul class="site-card-links">
+				{%- for profile in metadata.profiles %}
+					<li><a class="u-url" href="{{ profile.url }}" rel="me">{{ profile.name }}</a></li>
+				{%- endfor %}
+				</ul>
+			</div>
 		</footer>
 
 		<!-- This page `{{ page.url }}` was built on {% currentBuildDate %} -->
