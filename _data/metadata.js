@@ -21,9 +21,13 @@ export default {
 	profiles: [
 		{ name: "GitHub", url: "https://github.com/lisarae" },
 		{ name: "LinkedIn", url: "https://www.linkedin.com/in/lisaraeswan/" },
-		// TODO: add once Mastodon two-factor sign-in is sorted out:
-		// { name: "Mastodon", url: "https://mastodon.social/@lisarae" },
+		{ name: "Mastodon", url: "https://mastodon.social/@lisarae" },
 	],
+
+	// Your fediverse handle: Mastodon shows "More from Lisa Swan" on link
+	// previews of your posts (enable lisarae.ca under Author attribution in
+	// Mastodon's settings for it to appear)
+	fediverseCreator: "@lisarae@mastodon.social",
 
 	// Feeds you publish
 	feeds: {
