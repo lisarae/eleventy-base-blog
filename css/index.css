@@ -377,6 +377,54 @@ pre {
 	padding: 1em;
 }
 
+/* Syndicated copies ("Also on Mastodon") */
+.post-syndication a { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+
+/* Responses (webmentions) */
+.webmentions {
+	max-width: var(--measure);
+	margin-top: 72px;
+	padding-top: 24px;
+	border-top: 1px solid var(--rule);
+}
+.webmentions-heading {
+	margin: 0 0 12px;
+	font-family: var(--font-display);
+	font-weight: 500;
+	font-size: 22px;
+}
+.webmentions-counts {
+	margin: 0 0 24px;
+	font-size: 15px;
+	color: var(--fg-muted);
+	font-variant-numeric: tabular-nums;
+}
+.webmentions-replies {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+.webmention {
+	padding: 16px 0 16px 18px;
+	border-left: 3px solid var(--block-sage);
+}
+.webmention + .webmention { margin-top: 16px; }
+.webmention-meta {
+	display: flex;
+	flex-wrap: wrap;
+	gap: .25em .6em;
+	margin: 0;
+	font-size: 15px;
+}
+.webmention-meta .p-author { font-weight: 500; }
+.webmention-kind { color: var(--fg-muted); }
+.webmention-meta .u-url { color: var(--fg-muted); }
+.webmention-content {
+	margin: 8px 0 0;
+	white-space: pre-line;
+	overflow-wrap: anywhere;
+}
+
 /* Previous / next */
 .links-nextprev {
 	display: flex;

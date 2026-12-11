@@ -8,6 +8,8 @@ export default function() {
 		// when doing a standard build (not --serve or --watch)
 		let result = z.object({
 			draft: z.boolean().optional(),
+			// Copies of a post elsewhere (POSSE), e.g. its Mastodon or Bluesky post
+			syndication: z.array(z.url()).optional(),
 		}).safeParse(data);
 
 		if(result.error) {
