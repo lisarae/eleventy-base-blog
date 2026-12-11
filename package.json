@@ -14,7 +14,7 @@
 	},
 	"repository": {
 		"type": "git",
-		"url": "git+https://github.com/lisarae/eleventy-base-blog.git"
+		"url": "git+https://github.com/lisarae/lisarae.ca.git"
 	},
 	"author": {
 		"name": "Lisa Swan",
