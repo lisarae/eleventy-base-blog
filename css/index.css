@@ -229,28 +229,18 @@ header {
 
 /* Posts list */
 .postlist {
-	counter-reset: start-from var(--postlist-index);
 	list-style: none;
 	padding: 0;
-	padding-left: 1.5rem;
 }
 .postlist-item {
 	display: flex;
 	flex-wrap: wrap;
 	align-items: baseline;
-	counter-increment: start-from -1;
+	gap: 0 .5em;
 	margin-bottom: 1em;
 }
-.postlist-item:before {
-	display: inline-block;
-	pointer-events: none;
-	content: "" counter(start-from, decimal-leading-zero) ". ";
-	line-height: 100%;
-	text-align: right;
-	margin-left: -1.5rem;
-}
-.postlist-date,
-.postlist-item:before {
+.postlist-number,
+.postlist-date {
 	font-size: 0.8125em; /* 13px /16 */
 	color: var(--color-gray-90);
 }
@@ -260,9 +250,6 @@ header {
 .postlist-link {
 	font-size: 1.1875em; /* 19px /16 */
 	font-weight: 700;
-	flex-basis: calc(100% - 1.5rem);
-	padding-left: .25em;
-	padding-right: .5em;
 	text-underline-position: from-font;
 	text-underline-offset: 0;
 	text-decoration-thickness: 1px;
@@ -296,3 +283,28 @@ header {
 	margin-right: 1em;
 }
 
+
+/* Catalogue number on a post */
+.post-number {
+	margin: 0 0 .25em;
+	font-size: 0.8125em;
+	letter-spacing: .05em;
+	color: var(--color-gray-90);
+}
+
+/* Footer h-card: minimal */
+.site-card {
+	font-size: 0.8125em;
+	color: var(--color-gray-90);
+}
+.site-card p {
+	margin: 0 0 .25em;
+}
+.site-card-links {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 1em;
+	list-style: none;
+	padding: 0;
+	margin: 0;
+}

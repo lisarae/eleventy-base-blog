@@ -11,6 +11,11 @@ export default function(eleventyConfig) {
 		return DateTime.fromJSDate(dateObj, { zone: "utc" }).toFormat('yyyy-LL-dd');
 	});
 
+	// Catalogue number: 1 -> "No. 001"
+	eleventyConfig.addFilter("catalogueNumber", (n) => {
+		return `No. ${String(n).padStart(3, "0")}`;
+	});
+
 	// Get the first `n` elements of a collection.
 	eleventyConfig.addFilter("head", (array, n) => {
 		if(!Array.isArray(array) || array.length === 0) {
