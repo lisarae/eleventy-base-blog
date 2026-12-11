@@ -10,6 +10,8 @@
 		<link rel="shortlink" href="{{ ('/' + (number | catalogueId) + '/') | htmlBaseUrl(metadata.url) }}">
 		{%- endif %}
 		<link rel="alternate" href="{{ metadata.feeds.atom }}" type="application/atom+xml" title="{{ metadata.title }}">
+		<link rel="webmention" href="{{ metadata.webmention.endpoint }}">
+		<link rel="pingback" href="{{ metadata.webmention.pingback }}">
 		<meta name="color-scheme" content="light dark">
 		{%- if metadata.fediverseCreator %}
 		<meta name="fediverse:creator" content="{{ metadata.fediverseCreator }}">

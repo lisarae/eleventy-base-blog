@@ -29,6 +29,13 @@ export default {
 	// Mastodon's settings for it to appear)
 	fediverseCreator: "@lisarae@mastodon.social",
 
+	// Where other sites send webmentions (replies, likes, reposts) for your
+	// posts. Webmention.io receives and stores them; see _data/webmentions.js.
+	webmention: {
+		endpoint: "https://webmention.io/lisarae.ca/webmention",
+		pingback: "https://webmention.io/lisarae.ca/xmlrpc",
+	},
+
 	// Feeds you publish
 	feeds: {
 		atom: "/feed/feed.xml",

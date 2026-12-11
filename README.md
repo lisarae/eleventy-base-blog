@@ -31,6 +31,13 @@ Built with [Eleventy](https://www.11ty.dev/) and IndieWeb principles: publish he
 - **Drafts:** add `draft: true` to the front matter. Drafts show while previewing on your own computer but are never published.
 - **Images:** put the image next to the post's Markdown file and use `![Describe the image](./photo.jpg)`. Always write a real description: it's what screen readers announce. Images are resized and converted to modern formats automatically.
 - **Tags** are optional and get their own pages at `/tags/…`.
+- **Sharing elsewhere (POSSE):** after you post the link on Mastodon, Bluesky or anywhere else, add that post's address to the front matter and push again. It shows as "Also on Mastodon" and helps Bridgy match responses there back to your post:
+
+  ```yaml
+  syndication:
+    - https://mastodon.social/@lisarae/113000000000000000
+    - https://bsky.app/profile/lisarae.ca/post/3abc123
+  ```
 
 ## Previewing on your computer
 
@@ -50,6 +57,7 @@ npm run build    # build the finished site into _site/
 | `content/posts/` | Posts, one Markdown file each. |
 | `content/about.md` | The About page. |
 | `_includes/layouts/` | Page templates: `base.njk` (every page: header, footer h-card, dark mode) and `post.njk` (posts: h-entry). |
+| `_data/webmentions.js`, `_config/webmentions.js`, `_includes/webmentions.njk` | Fetching responses from Webmention.io, sorting them onto posts, and showing them. |
 | `_includes/postslist.njk` | The ruled post list used on the homepage and archive (h-feed). |
 | `content/shortlinks.njk` | Generates the `/004/` short-link redirects. |
 | `css/index.css` | All styles: colours, type, light and dark mode. |
@@ -62,6 +70,24 @@ npm run build    # build the finished site into _site/
 - **h-entry** on every post and **h-feed** on post lists, so IndieWeb tools can read them.
 - **Canonical** and **shortlink** tags on every post.
 - **Atom feed** at `/feed/feed.xml`.
+- **Webmentions:** replies, likes and reposts from other sites appear at the bottom of each post, under "Responses". Details below.
+
+### How webmentions work here
+
+1. Every page advertises [Webmention.io](https://webmention.io) as its webmention endpoint, so other IndieWeb sites can notify it when they link to a post.
+2. [Bridgy](https://brid.gy) watches your Mastodon, Bluesky and GitHub accounts and turns replies, boosts and likes on posts that link here into webmentions too.
+3. Every build fetches them from Webmention.io (`_data/webmentions.js`) and writes them into each post's HTML: like and repost counts, then replies in full. No JavaScript, and no one else's photo is shown. Responses from your own accounts are left out.
+4. When a new webmention arrives, Webmention.io calls a Vercel deploy hook, so the site rebuilds and it appears within a few minutes.
+
+**Settings it depends on:**
+
+| Where | Setting |
+| --- | --- |
+| Vercel → Settings → Environment Variables | `WEBMENTION_IO_TOKEN`: the API key from webmention.io/settings |
+| Vercel → Settings → Git → Deploy Hooks | A hook on `main`, whose URL is pasted into Webmention.io |
+| webmention.io/settings/webhooks | The Vercel deploy hook URL |
+
+To preview with real responses on your computer, run `WEBMENTION_IO_TOKEN=your-key npm start`. Without the key the site builds normally and shows no responses. To remove an unwanted response, delete it in the Webmention.io dashboard (or block the site there), then redeploy.
 
 ## Design
 

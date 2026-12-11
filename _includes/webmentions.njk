@@ -1,0 +1,42 @@
+{#- Responses from elsewhere, collected by Webmention.io. See _data/webmentions.js.
+    Nothing shows until a post has at least one. Everything here comes from other
+    people's sites, so it is escaped with `| e`. #}
+{%- set responses = webmentions | webmentionsForPage(page.url, number) %}
+{%- if responses.likes or responses.reposts or responses.replies.length %}
+<section class="webmentions" aria-labelledby="responses-heading">
+	<h2 id="responses-heading" class="webmentions-heading">Responses</h2>
+
+	{%- if responses.likes or responses.reposts %}
+	<p class="webmentions-counts">
+		{%- if responses.likes %}{{ responses.likes | pluralize("like") }}{% endif %}
+		{%- if responses.likes and responses.reposts %} · {% endif %}
+		{%- if responses.reposts %}{{ responses.reposts | pluralize("repost") }}{% endif %}
+	</p>
+	{%- endif %}
+
+	{%- if responses.replies.length %}
+	<ol class="webmentions-replies">
+		{%- for reply in responses.replies %}
+		<li class="webmention p-comment h-cite">
+			<p class="webmention-meta">
+				{%- if reply.authorUrl %}
+				<a class="p-author h-card" href="{{ reply.authorUrl | e }}">{{ reply.authorName | e }}</a>
+				{%- else %}
+				<span class="p-author h-card">{{ reply.authorName | e }}</span>
+				{%- endif %}
+				<span class="webmention-kind">{{ "replied" if reply.kind == "reply" else "mentioned this" }}</span>
+				{%- if reply.url %}
+				<a class="u-url" href="{{ reply.url | e }}"><time class="dt-published" datetime="{{ reply.date | htmlDateString }}">{{ reply.date | readableDate }}</time></a>
+				{%- else %}
+				<time class="dt-published" datetime="{{ reply.date | htmlDateString }}">{{ reply.date | readableDate }}</time>
+				{%- endif %}
+			</p>
+			{%- if reply.text %}
+			<p class="webmention-content p-content">{{ reply.text | e }}</p>
+			{%- endif %}
+		</li>
+		{%- endfor %}
+	</ol>
+	{%- endif %}
+</section>
+{%- endif %}
