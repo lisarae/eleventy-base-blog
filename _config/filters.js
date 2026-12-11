@@ -19,6 +19,9 @@ export default function(eleventyConfig) {
 		return `No. ${String(n).padStart(3, "0")}`;
 	});
 
+	// Colour block for a catalogue number: cycles pink, sage, yellow, lilac, blue
+	eleventyConfig.addFilter("catalogueBlock", (n) => `block-${(Number(n) - 1) % 5}`);
+
 	// Get the first `n` elements of a collection.
 	eleventyConfig.addFilter("head", (array, n) => {
 		if(!Array.isArray(array) || array.length === 0) {
