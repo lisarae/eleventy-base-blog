@@ -1,11 +1,13 @@
 {#- h-feed: a list of h-entry posts that feed readers and IndieWeb tools can follow #}
 <ol reversed class="postlist h-feed">
 {%- for post in postslist | reverse %}
-	<li class="postlist-item h-entry{% if post.url == url %} postlist-item-active{% endif %}">
+	<li class="postlist-item h-entry">
 		{%- if post.data.number %}
-		<span class="postlist-number">{{ post.data.number | catalogueNumber }}</span>
+		<span class="catalogue {{ post.data.number | catalogueBlock }}">{{ post.data.number | catalogueNumber }}</span>
+		{%- else %}
+		<span></span>
 		{%- endif %}
-		<a href="{{ post.url }}" class="postlist-link u-url p-name">{% if post.data.title %}{{ post.data.title }}{% else %}<code>{{ post.url }}</code>{% endif %}</a>
+		<a href="{{ post.url }}" class="postlist-link u-url p-name">{{ post.data.title or post.url }}</a>
 		<time class="postlist-date dt-published" datetime="{{ post.date | htmlDateString }}">{{ post.date | readableDate("LLLL yyyy") }}</time>
 	</li>
 {%- endfor %}
