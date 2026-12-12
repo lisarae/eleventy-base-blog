@@ -1,7 +1,7 @@
 // Webmentions: replies, likes and reposts from other sites, collected for
 // you by Webmention.io (and by Bridgy, from Mastodon, Bluesky and GitHub).
 //
-// They are fetched once per build and written into each post's HTML, so they
+// They are fetched fresh on every build and written into each post's HTML, so they
 // work without JavaScript. Webmention.io triggers a Vercel rebuild whenever a
 // new one arrives (see README), so new mentions appear within a few minutes.
 //
@@ -24,10 +24,13 @@ export default async function () {
 	const url = `${API}?domain=${encodeURIComponent(domain)}&token=${encodeURIComponent(token)}&per-page=1000`;
 
 	try {
+		// On Vercel (and any other CI) always ask for the latest, so a rebuild
+		// triggered by a new mention can't be served an older saved answer.
+		// On your own computer, cache for an hour so `npm start` doesn't call
+		// the API on every save.
+		const isBuildServer = Boolean(process.env.VERCEL || process.env.CI);
 		const feed = await Fetch(url, {
-			// Cached on disk for an hour, so `npm start` doesn't call the API on
-			// every save. Vercel starts every build fresh, so it always gets the latest.
-			duration: "1h",
+			duration: isBuildServer ? "0s" : "1h",
 			type: "json",
 		});
 		const children = Array.isArray(feed?.children) ? feed.children : [];
