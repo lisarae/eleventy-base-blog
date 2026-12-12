@@ -87,7 +87,7 @@ npm run build    # build the finished site into _site/
 | Vercel → Settings → Git → Deploy Hooks | A hook on `main`, whose URL is pasted into Webmention.io |
 | webmention.io/settings/webhooks | The Vercel deploy hook URL |
 
-To preview with real responses on your computer, run `WEBMENTION_IO_TOKEN=your-key npm start`. Without the key the site builds normally and shows no responses. To remove an unwanted response, delete it in the Webmention.io dashboard (or block the site there), then redeploy.
+To preview with real responses on your computer, run `WEBMENTION_IO_TOKEN=your-key npm start` (on your computer responses are saved for an hour; Vercel always fetches fresh). Without the key the site builds normally and shows no responses. To remove an unwanted response, delete it in the Webmention.io dashboard (or block the site there), then redeploy.
 
 ## Design
 
